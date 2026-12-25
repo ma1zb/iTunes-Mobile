@@ -1,0 +1,175 @@
+* { font-variant-numeric: tabular-nums; }
+@keyframes fadeSlideUp {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes popIn {
+  from { opacity: 0; transform: scale(0.96); }
+  to { opacity: 1; transform: scale(1); }
+}
+.panel-enter { animation: fadeSlideUp 0.28s cubic-bezier(0.22, 1, 0.36, 1) both; }
+.card-hover { transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease; }
+.card-hover:hover { transform: translateY(-2px); box-shadow: 0 12px 24px -10px rgba(8, 145, 178, 0.22); }
+.glass-header {
+  background: linear-gradient(120deg, #0e7490 0%, #0891b2 48%, #0f766e 100%);
+}
+.tab-active {
+  background: linear-gradient(135deg, #0891b2, #0e7490);
+  color: #fff;
+  box-shadow: 0 6px 16px -6px rgba(8, 145, 178, 0.55);
+}
+.toast-enter { animation: popIn 0.2s ease both; }
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-thumb { background: rgba(100, 116, 139, 0.35); border-radius: 9999px; }
+
+/* تعديل ألوان خط الأزرار الرئيسية حسب الوضع وعند الضغط/التفعيل */
+nav .tab-btn {
+  color: #000000 !important;
+}
+html.dark nav .tab-btn {
+  color: #ffffff !important;
+}
+nav .tab-btn.tab-active,
+nav .tab-btn:active,
+nav .tab-btn.is-pressed {
+  color: #ffffff !important;
+}
+html.dark nav .tab-btn.tab-active,
+html.dark nav .tab-btn:active,
+html.dark nav .tab-btn.is-pressed {
+  color: #000000 !important;
+}
+
+@media print {
+  body * {
+    visibility: hidden !important;
+  }
+  #invoice-print-modal:not(.hidden),
+  #invoice-print-modal:not(.hidden) *,
+  #tx-details-modal:not(.hidden),
+  #tx-details-modal:not(.hidden) * {
+    visibility: visible !important;
+  }
+  #invoice-print-modal:not(.hidden),
+  #tx-details-modal:not(.hidden) {
+    position: fixed !important;
+    inset: 0 !important;
+    background: #fff !important;
+    padding: 0 !important;
+    display: block !important;
+  }
+  #invoice-print-sheet,
+  #tx-details-modal > div {
+    box-shadow: none !important;
+    border: none !important;
+    max-width: 100% !important;
+    width: 100% !important;
+    max-height: none !important;
+    overflow: visible !important;
+    background: #fff !important;
+    color: #0f172a !important;
+  }
+  .no-print {
+    display: none !important;
+  }
+}
+
+
+/* تحسين إبراز القوائم الإحصائية والبطاقات عند التأشير عليها دون تغيير الوظائف */
+#maintenance-summary > div,
+#expenses-summary > div,
+#reports-summary > div,
+#stock-valuation-summary > div,
+#debtors-list > div,
+#pos-items-grid > div,
+#dash-low-stock-list > div,
+#dash-recent-sales-list > div,
+#rep-recent-sales-list > div,
+#capital-list-table tr,
+#expected-profit-list-table tr,
+#inventory-table tr,
+#credit-table tr,
+#maintenance-table tr,
+#expenses-table tr,
+#reports-table tr {
+  transition: transform 0.2s ease, box-shadow 0.22s ease, border-color 0.22s ease, background-color 0.22s ease;
+}
+
+#maintenance-summary > div:hover,
+#expenses-summary > div:hover,
+#reports-summary > div:hover,
+#stock-valuation-summary > div:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 24px -10px rgba(14, 116, 144, 0.22), 0 4px 10px -4px rgba(15, 23, 42, 0.08);
+  border-color: rgba(6, 182, 212, 0.55);
+}
+
+#debtors-list > div:hover,
+#pos-items-grid > div:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 22px -10px rgba(15, 23, 42, 0.16);
+  border-color: rgba(6, 182, 212, 0.5);
+}
+
+#dash-low-stock-list > div:hover,
+#dash-recent-sales-list > div:hover,
+#rep-recent-sales-list > div:hover {
+  transform: translateX(-3px);
+  box-shadow: 0 8px 18px -8px rgba(14, 116, 144, 0.18);
+  border-color: rgba(6, 182, 212, 0.45);
+}
+
+#capital-list-table tr:hover,
+#expected-profit-list-table tr:hover,
+#inventory-table tr:hover,
+#credit-table tr:hover,
+#maintenance-table tr:hover,
+#expenses-table tr:hover,
+#reports-table tr:hover {
+  background-color: rgba(6, 182, 212, 0.06);
+  box-shadow: inset 3px 0 0 #0891b2;
+}
+
+.dark #capital-list-table tr:hover,
+.dark #expected-profit-list-table tr:hover,
+.dark #inventory-table tr:hover,
+.dark #credit-table tr:hover,
+.dark #maintenance-table tr:hover,
+.dark #expenses-table tr:hover,
+.dark #reports-table tr:hover {
+  background-color: rgba(34, 211, 238, 0.08);
+  box-shadow: inset 3px 0 0 #22d3ee;
+}
+
+
+/* شريط تمرير عمودي (Scrollbar) للقوائم والجداول الـ 11 المحددة مع تثبيت رؤوس الجداول */
+#dash-low-stock-list,
+#dash-recent-sales-list {
+  max-height: 300px;
+  overflow-y: auto;
+  padding-left: 4px;
+}
+
+#rep-recent-sales-list {
+  max-height: 340px;
+  overflow-y: auto;
+  padding-left: 4px;
+}
+
+#debtors-list {
+  max-height: 520px;
+  overflow-y: auto;
+  padding-left: 4px;
+}
+
+.scroll-table-box {
+  max-height: 380px;
+  overflow-y: auto;
+  padding-left: 2px;
+}
+
+.scroll-table-box thead th {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
