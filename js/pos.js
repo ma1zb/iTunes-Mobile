@@ -423,44 +423,47 @@ function renderMaintenance() {
   const list = db.sales.filter(s => s.category === 'maintenance' && matchesMaintPeriod(s.isoDate));
   const listIds = new Set(list.map(s => Number(s.id)));
 
-  // 1) مرتجعات مرتبطة برقم العملية الأصلية (refSaleId)
+  // تجميع المرتجعات المرتبطة بعمليات الصيانة عبر refSaleId
   const returnedProfitByRef = {};
   const fullyReturnedIds = new Set();
-  let unlinkedMaintRefundProfit = 0;
+  const matchedReturnIds = new Set();
 
   (db.sales || []).forEach(s => {
-    if (s.category !== 'return' || !matchesMaintPeriod(s.isoDate)) return;
-
-    const hasMaintItem = Array.isArray(s.items) && s.items.some(it => it.kind === 'maintenance');
-    const descText = String(s.desc || '');
-    const looksLikeMaintReturn = hasMaintItem || descText.includes('صيانة');
-    if (!looksLikeMaintReturn) return;
+    if (s.category !== 'return' || !s.refSaleId) return;
+    const refId = Number(s.refSaleId);
+    const orig = (db.sales || []).find(o => Number(o.id) === refId && o.category === 'maintenance');
+    if (!orig) return;
 
     const refundProfit = Math.abs(Number(s.profit) || 0);
+    returnedProfitByRef[refId] = (returnedProfitByRef[refId] || 0) + refundProfit;
+    matchedReturnIds.add(s.id);
 
-    if (s.refSaleId) {
-      const refId = Number(s.refSaleId);
-      returnedProfitByRef[refId] = (returnedProfitByRef[refId] || 0) + refundProfit;
-      const orig = (db.sales || []).find(o => Number(o.id) === refId && o.category === 'maintenance');
-      if (hasMaintItem || (orig && returnedProfitByRef[refId] >= (Number(orig.profit) || 0))) {
-        fullyReturnedIds.add(refId);
-      }
-    } else {
-      // مرتجع صيانة قديم أو مسجل بدون refSaleId
-      unlinkedMaintRefundProfit += refundProfit;
+    const hasMaintItem = Array.isArray(s.items) && s.items.some(it => it.kind === 'maintenance');
+    if (hasMaintItem || returnedProfitByRef[refId] >= (Number(orig.profit) || 0)) {
+      fullyReturnedIds.add(refId);
     }
   });
 
-  // إجمالي الربح بعد خصم المرتجعات المرتبطة + أي مرتجع صيانة غير مربوط
-  let totalProfit = list.reduce((sum, s) => {
+  // حالة احتياطية: مرتجعات صيانة في نفس الفترة بدون تطابق refSaleId
+  const unmatchedReturnProfit = (db.sales || [])
+    .filter(s =>
+      s.category === 'return' &&
+      !matchedReturnIds.has(s.id) &&
+      matchesMaintPeriod(s.isoDate) &&
+      (
+        (Array.isArray(s.items) && s.items.some(it => it.kind === 'maintenance')) ||
+        (typeof s.desc === 'string' && s.desc.includes('صيانة'))
+      )
+    )
+    .reduce((sum, s) => sum + Math.abs(Number(s.profit) || 0), 0);
+
+  // إجمالي الربح بعد خصم المرتجعات المرتبطة ومرتجعات الفترة غير المطابقة
+  const rawProfit = list.reduce((sum, s) => {
     const origProfit = Number(s.profit) || 0;
     const refunded = returnedProfitByRef[Number(s.id)] || 0;
     return sum + Math.max(0, origProfit - refunded);
   }, 0);
-
-  if (unlinkedMaintRefundProfit > 0) {
-    totalProfit = Math.max(0, totalProfit - unlinkedMaintRefundProfit);
-  }
+  const totalProfit = Math.max(0, rawProfit - unmatchedReturnProfit);
 
   // عدد العمليات النشطة (غير المُرجعة بالكامل)
   const count = list.filter(s => !fullyReturnedIds.has(Number(s.id))).length;
@@ -496,17 +499,6 @@ function renderMaintenance() {
       </tr>
     `;
   }).join('') || '<tr><td colspan="5" class="p-4 text-center text-slate-400">لا توجد عمليات صيانة في هذه الفترة</td></tr>';
-}
-
-  tableEl.innerHTML = list.map(s => `
-    <tr class="border-b border-slate-100 dark:border-slate-800">
-      <td class="p-2.5 whitespace-nowrap">${formatDateTimeDisplay(s)}</td>
-      <td class="p-2.5">${escapeHtml(s.desc)}</td>
-      <td class="p-2.5 text-emerald-600 font-bold">${fmt(s.profit)}</td>
-      <td class="p-2.5">${s.payment === 'shamcash' ? 'شام كاش' : 'كاش'}</td>
-      <td class="p-2.5"><button onclick="openSaleDetails(${s.id})" class="px-2.5 py-1 rounded-lg bg-amber-500 hover:bg-amber-600 text-white text-xs font-bold transition">تفاصيل</button></td>
-    </tr>
-  `).join('') || '<tr><td colspan="5" class="p-4 text-center text-slate-400">لا توجد عمليات صيانة في هذه الفترة</td></tr>';
 }
 
 function recordMaintenance() {
