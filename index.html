@@ -299,12 +299,12 @@
           <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
             <div class="bg-gradient-to-l from-cyan-50 to-emerald-50 dark:from-cyan-950/50 dark:to-emerald-950/40 border border-cyan-200/90 dark:border-cyan-800/60 rounded-2xl p-4 shadow-xs">
               <div class="flex items-center justify-between mb-2">
-                <h3 class="font-bold text-cyan-900 dark:text-cyan-200 text-sm">📶 تحويل رصيد (+20% تلقائياً)</h3>
+                <h3 class="font-bold text-cyan-900 dark:text-cyan-200 text-sm">📶 تحويل رصيد </h3>
               </div>
               <div class="space-y-2">
-                <input id="pos-credit-note" type="text" placeholder="الشبكة / الرقم (اختياري)" class="w-full border border-slate-300 dark:border-slate-700 rounded-xl px-3 py-2 text-sm bg-white dark:bg-slate-900 focus:outline-none focus:ring-2 focus:ring-cyan-500" />
+                <input id="pos-credit-note" type="text" placeholder="الشبكة / الرقم " class="w-full border border-slate-300 dark:border-slate-700 rounded-xl px-3 py-2 text-sm bg-white dark:bg-slate-900 focus:outline-none focus:ring-2 focus:ring-cyan-500" />
                 <div class="flex gap-2">
-                  <input id="pos-credit-amount" oninput="previewPosCreditTotal()" type="number" min="0" placeholder="مبلغ الرصيد الأساسي" class="flex-1 border border-slate-300 dark:border-slate-700 rounded-xl px-3 py-2 text-sm bg-white dark:bg-slate-900 focus:outline-none focus:ring-2 focus:ring-cyan-500" />
+                  <input id="pos-credit-amount" oninput="previewPosCreditTotal()" type="number" min="0" placeholder="مبلغ الرصيد المحول" class="flex-1 border border-slate-300 dark:border-slate-700 rounded-xl px-3 py-2 text-sm bg-white dark:bg-slate-900 focus:outline-none focus:ring-2 focus:ring-cyan-500" />
                   <button type="button" onclick="addCreditToCart()" class="bg-emerald-600 hover:bg-emerald-700 active:scale-95 transition text-white px-4 py-2 rounded-xl font-bold text-sm shrink-0">+ إضافة</button>
                 </div>
                 <p id="pos-credit-preview" class="text-[11px] font-bold text-emerald-700 dark:text-emerald-300 hidden"></p>
@@ -313,15 +313,15 @@
 
             <div class="bg-gradient-to-l from-amber-50 to-rose-50 dark:from-amber-950/40 dark:to-rose-950/30 border border-amber-200/90 dark:border-amber-800/60 rounded-2xl p-4 shadow-xs">
               <div class="flex items-center justify-between mb-2">
-                <h3 class="font-bold text-amber-900 dark:text-amber-200 text-sm">🧴 عطر</h3>
+                <h3 class="font-bold text-amber-900 dark:text-amber-200 text-sm">🧴 عطور</h3>
               </div>
               <div class="space-y-2">
                 <div class="grid grid-cols-2 gap-2">
-                  <input id="pos-perfume-name" type="text" placeholder="اسم العطر (اختياري)" class="border border-slate-300 dark:border-slate-700 rounded-xl px-3 py-2 text-sm bg-white dark:bg-slate-900 focus:outline-none focus:ring-2 focus:ring-amber-500" />
+                  <input id="pos-perfume-name" type="text" placeholder="اسم العطر " class="border border-slate-300 dark:border-slate-700 rounded-xl px-3 py-2 text-sm bg-white dark:bg-slate-900 focus:outline-none focus:ring-2 focus:ring-amber-500" />
                   <input id="pos-perfume-size" type="text" placeholder="الحجم (50ml / 100ml)" class="border border-slate-300 dark:border-slate-700 rounded-xl px-3 py-2 text-sm bg-white dark:bg-slate-900 focus:outline-none focus:ring-2 focus:ring-amber-500" />
                 </div>
                 <div class="flex gap-2">
-                  <input id="pos-perfume-price" type="number" min="0" placeholder="سعر البيع (اختياري)" class="flex-1 border border-slate-300 dark:border-slate-700 rounded-xl px-3 py-2 text-sm bg-white dark:bg-slate-900 focus:outline-none focus:ring-2 focus:ring-amber-500" />
+                  <input id="pos-perfume-price" type="number" min="0" placeholder="سعر البيع " class="flex-1 border border-slate-300 dark:border-slate-700 rounded-xl px-3 py-2 text-sm bg-white dark:bg-slate-900 focus:outline-none focus:ring-2 focus:ring-amber-500" />
                   <button type="button" onclick="addPerfumeToCart()" class="bg-amber-600 hover:bg-amber-700 active:scale-95 transition text-white px-4 py-2 rounded-xl font-bold text-sm shrink-0">+ إضافة</button>
                 </div>
               </div>
@@ -330,7 +330,7 @@
 
           <div class="bg-white dark:bg-slate-900 rounded-2xl shadow-sm border border-slate-200/80 dark:border-slate-800 p-4">
             <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
-              <h2 class="font-bold text-sm text-slate-700 dark:text-slate-200">📦 أصناف المخزون والأجهزة</h2>
+              <h2 class="font-bold text-sm text-slate-700 dark:text-slate-200">📦 أصناف المخزون </h2>
               <div class="flex gap-1 text-xs">
                 <button onclick="setPosFilter('all')" id="pos-filter-all" class="pos-filter-btn bg-cyan-600 text-white px-2.5 py-1 rounded-lg font-semibold">الكل</button>
                 <button onclick="setPosFilter('phone')" id="pos-filter-phone" class="pos-filter-btn bg-slate-100 dark:bg-slate-800 px-2.5 py-1 rounded-lg font-semibold">هواتف</button>
@@ -358,13 +358,13 @@
                 <span id="cart-total" class="text-cyan-600 dark:text-cyan-400">0</span>
               </div>
               <div class="flex justify-between text-xs text-emerald-600 dark:text-emerald-400 font-bold">
-                <span>الربح الصافي المتوقع:</span>
+                <span>الربح الصافي :</span>
                 <span id="cart-profit">0</span>
               </div>
             </div>
 
             <div>
-              <label class="text-xs font-bold block mb-1">ملاحظة الفاتورة (اختياري)</label>
+              <label class="text-xs font-bold block mb-1">ملاحظة على الفاتورة</label>
               <input id="pos-note" type="text" placeholder="اكتب ملاحظة للزبون أو الفاتورة..." class="w-full border border-slate-300 dark:border-slate-700 rounded-xl px-3 py-2 text-sm bg-slate-50 dark:bg-slate-800 focus:outline-none focus:ring-2 focus:ring-cyan-500" />
             </div>
 
@@ -408,10 +408,10 @@
           </div>
           <input id="inv-imei" type="text" placeholder="رقم IMEI (للهواتف)" class="border border-slate-300 dark:border-slate-700 rounded-xl px-3 py-2 bg-slate-50 dark:bg-slate-800 hidden" />
           <input id="inv-qty" type="number" min="0" placeholder="الكمية" class="border border-slate-300 dark:border-slate-700 rounded-xl px-3 py-2 bg-slate-50 dark:bg-slate-800" />
-          <input id="inv-cost" type="number" min="0" placeholder="سعر التكلفة (اختياري)" class="border border-slate-300 dark:border-slate-700 rounded-xl px-3 py-2 bg-slate-50 dark:bg-slate-800" />
-          <input id="inv-price" type="number" min="0" placeholder="سعر البيع (اختياري)" class="border border-slate-300 dark:border-slate-700 rounded-xl px-3 py-2 bg-slate-50 dark:bg-slate-800" />
+          <input id="inv-cost" type="number" min="0" placeholder="سعر التكلفة " class="border border-slate-300 dark:border-slate-700 rounded-xl px-3 py-2 bg-slate-50 dark:bg-slate-800" />
+          <input id="inv-price" type="number" min="0" placeholder="سعر البيع " class="border border-slate-300 dark:border-slate-700 rounded-xl px-3 py-2 bg-slate-50 dark:bg-slate-800" />
           <div class="flex gap-1.5">
-            <input id="inv-min" type="number" min="0" value="3" placeholder="تنبيه النواقص" class="flex-1 border border-slate-300 dark:border-slate-700 rounded-xl px-3 py-2 bg-slate-50 dark:bg-slate-800" />
+            <input id="inv-min" type="number" min="0" value="2" placeholder="تنبيه النواقص" class="flex-1 border border-slate-300 dark:border-slate-700 rounded-xl px-3 py-2 bg-slate-50 dark:bg-slate-800" />
             <button type="button" onclick="generateBarcodeInto('inv-barcode')" class="px-3 py-2 rounded-xl bg-slate-200 dark:bg-slate-800 hover:bg-cyan-600 hover:text-white text-xs font-bold transition shrink-0">توليد باركود</button>
           </div>
           <button onclick="addProduct()" class="bg-cyan-600 hover:bg-cyan-700 transition text-white rounded-xl font-bold px-4 py-2 lg:col-span-4">أضافة منتج</button>
@@ -454,11 +454,11 @@
     <!-- 4. رصيد الاتصال -->
     <section id="tab-credit" class="hidden panel-enter space-y-4">
       <div class="bg-white dark:bg-slate-900 rounded-2xl shadow-sm border border-slate-200/80 dark:border-slate-800 p-4">
-        <h2 class="font-bold text-base mb-1">📶 تسجيل عملية تحويل رصيد سريع (+20% تلقائياً)</h2>
-        <p class="text-xs text-slate-500 dark:text-slate-400 mb-3">أدخل مبلغ الرصيد الأساسي ليتم زيادة 20% عليه تلقائياً وحساب الإجمالي والربح</p>
+        <h2 class="font-bold text-base mb-1">📶 تسجيل عملية تحويل رصيد سريع </h2>
+        <p class="text-xs text-slate-500 dark:text-slate-400 mb-3">أدخل مبلغ الرصيد المحول ليتم زيادة 20% عليه تلقائياً وحساب الإجمالي </p>
         <div class="grid grid-cols-1 sm:grid-cols-4 gap-3 text-sm">
           <input id="credit-note" type="text" placeholder="الشبكة / الرقم " class="border border-slate-300 dark:border-slate-700 rounded-xl px-3 py-2 bg-slate-50 dark:bg-slate-800" />
-          <input id="credit-amount" oninput="previewCreditProfit()" type="number" min="0" placeholder="مبلغ الرصيد الأساسي" class="border border-slate-300 dark:border-slate-700 rounded-xl px-3 py-2 bg-slate-50 dark:bg-slate-800" />
+          <input id="credit-amount" oninput="previewCreditProfit()" type="number" min="0" placeholder="مبلغ الرصيد المحول" class="border border-slate-300 dark:border-slate-700 rounded-xl px-3 py-2 bg-slate-50 dark:bg-slate-800" />
           <select id="credit-payment" class="border border-slate-300 dark:border-slate-700 rounded-xl px-3 py-2 bg-slate-50 dark:bg-slate-800">
             <option value="cash">نقدي</option>
             <option value="shamcash">شام كاش</option>
