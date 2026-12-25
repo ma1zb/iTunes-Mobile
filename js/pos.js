@@ -419,9 +419,51 @@ function renderMaintenance() {
   const tableEl = document.getElementById('maintenance-table');
   if (!tableEl) return;
   initMaintPickers();
+
   const list = db.sales.filter(s => s.category === 'maintenance' && matchesMaintPeriod(s.isoDate));
-  const totalProfit = list.reduce((sum, s) => sum + (Number(s.profit) || 0), 0);
-  const count = list.length;
+  const listIds = new Set(list.map(s => Number(s.id)));
+
+  // 1) مرتجعات مرتبطة برقم العملية الأصلية (refSaleId)
+  const returnedProfitByRef = {};
+  const fullyReturnedIds = new Set();
+  let unlinkedMaintRefundProfit = 0;
+
+  (db.sales || []).forEach(s => {
+    if (s.category !== 'return' || !matchesMaintPeriod(s.isoDate)) return;
+
+    const hasMaintItem = Array.isArray(s.items) && s.items.some(it => it.kind === 'maintenance');
+    const descText = String(s.desc || '');
+    const looksLikeMaintReturn = hasMaintItem || descText.includes('صيانة');
+    if (!looksLikeMaintReturn) return;
+
+    const refundProfit = Math.abs(Number(s.profit) || 0);
+
+    if (s.refSaleId) {
+      const refId = Number(s.refSaleId);
+      returnedProfitByRef[refId] = (returnedProfitByRef[refId] || 0) + refundProfit;
+      const orig = (db.sales || []).find(o => Number(o.id) === refId && o.category === 'maintenance');
+      if (hasMaintItem || (orig && returnedProfitByRef[refId] >= (Number(orig.profit) || 0))) {
+        fullyReturnedIds.add(refId);
+      }
+    } else {
+      // مرتجع صيانة قديم أو مسجل بدون refSaleId
+      unlinkedMaintRefundProfit += refundProfit;
+    }
+  });
+
+  // إجمالي الربح بعد خصم المرتجعات المرتبطة + أي مرتجع صيانة غير مربوط
+  let totalProfit = list.reduce((sum, s) => {
+    const origProfit = Number(s.profit) || 0;
+    const refunded = returnedProfitByRef[Number(s.id)] || 0;
+    return sum + Math.max(0, origProfit - refunded);
+  }, 0);
+
+  if (unlinkedMaintRefundProfit > 0) {
+    totalProfit = Math.max(0, totalProfit - unlinkedMaintRefundProfit);
+  }
+
+  // عدد العمليات النشطة (غير المُرجعة بالكامل)
+  const count = list.filter(s => !fullyReturnedIds.has(Number(s.id))).length;
 
   const summaryEl = document.getElementById('maintenance-summary');
   if (summaryEl) {
@@ -436,6 +478,25 @@ function renderMaintenance() {
       </div>
     `;
   }
+
+  tableEl.innerHTML = list.map(s => {
+    const refunded = returnedProfitByRef[Number(s.id)] || 0;
+    const netProfit = Math.max(0, (Number(s.profit) || 0) - refunded);
+    const isReturned = fullyReturnedIds.has(Number(s.id));
+    return `
+      <tr class="border-b border-slate-100 dark:border-slate-800 ${isReturned ? 'opacity-60' : ''}">
+        <td class="p-2.5 whitespace-nowrap">${formatDateTimeDisplay(s)}</td>
+        <td class="p-2.5">
+          ${escapeHtml(s.desc)}
+          ${refunded > 0 ? `<span class="mr-2 text-[11px] px-2 py-0.5 rounded-full bg-rose-100 text-rose-700 font-bold">${isReturned ? 'مُرجعة' : `مرتجع: ${fmt(refunded)}`}</span>` : ''}
+        </td>
+        <td class="p-2.5 text-emerald-600 font-bold">${fmt(netProfit)}</td>
+        <td class="p-2.5">${s.payment === 'shamcash' ? 'شام كاش' : 'كاش'}</td>
+        <td class="p-2.5"><button onclick="openSaleDetails(${s.id})" class="px-2.5 py-1 rounded-lg bg-amber-500 hover:bg-amber-600 text-white text-xs font-bold transition">تفاصيل</button></td>
+      </tr>
+    `;
+  }).join('') || '<tr><td colspan="5" class="p-4 text-center text-slate-400">لا توجد عمليات صيانة في هذه الفترة</td></tr>';
+}
 
   tableEl.innerHTML = list.map(s => `
     <tr class="border-b border-slate-100 dark:border-slate-800">
