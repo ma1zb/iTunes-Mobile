@@ -401,7 +401,7 @@
             <option value="accessory">إكسسوارات</option>
             <option value="phone">هاتف (يتطلب IMEI)</option>
           </select>
-          <input id="inv-name" type="text" placeholder="اسم الصنف (إجباري)" class="border border-slate-300 dark:border-slate-700 rounded-xl px-3 py-2 bg-slate-50 dark:bg-slate-800" />
+          <input id="inv-name" type="text" placeholder="اسم الصنف " class="border border-slate-300 dark:border-slate-700 rounded-xl px-3 py-2 bg-slate-50 dark:bg-slate-800" />
           <div class="flex gap-1.5">
             <input id="inv-barcode" type="text" onkeydown="if(event.key==='Enter'){event.preventDefault();event.stopPropagation();handleInvBarcodeEnter(this);}" placeholder="امسح الباركود أو اكتبه..." class="flex-1 min-w-0 border border-slate-300 dark:border-slate-700 rounded-xl px-3 py-2 bg-slate-50 dark:bg-slate-800 focus:outline-none focus:ring-2 focus:ring-cyan-500" />
             <button type="button" onclick="focusInvBarcodeScanner()" title="قراءة من جهاز الماسح" class="px-2.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition shrink-0">📷 مسح</button>
